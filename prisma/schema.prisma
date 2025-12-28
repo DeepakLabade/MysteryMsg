@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id String @id @default(uuid())
+  username String @unique
+  email String @unique
+  password String 
+  verifyCode String
+  verifyCodeExpiry DateTime 
+  isAcceptingMsg Boolean
+  isVerified Boolean
+
+  messages Message[]
+
+  createdAt DateTime @default(now())
+}
+
+model Message {
+  id String @id @default(uuid())
+  content String 
+
+  authorId String
+  author User @relation(references: [id], fields: [authorId])
+
+  createdAt DateTime @default(now())
+}
