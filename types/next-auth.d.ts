@@ -1,0 +1,19 @@
+import "next-auth";
+
+declare module "next-auth" {
+  interface User {
+    _id?: string;
+    isVerified?: boolean;
+    isAcceptingMsg?: boolean;
+    username?: string;
+  }
+
+  interface session {
+    user: {
+      _id?: string;
+      isVerified?: boolean;
+      isAcceptingMsg?: boolean;
+      username?: string;
+    } & DefaultSession['user']
+  }
+}
